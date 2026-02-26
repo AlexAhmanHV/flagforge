@@ -1,0 +1,204 @@
+# FlagForge
+
+FlagForge is a Laravel 12 feature-flag control plane with:
+- Admin UI for projects, environments, flags, targets, segments, API keys, and audit logs
+- Secure client API key authentication
+- Deterministic rollout evaluation with reasons
+- Project-scoped RBAC via `project_memberships` (`ADMIN`, `EDITOR`, `VIEWER`)
+- Cache-backed compiled config + cache version bump invalidation
+- Rate limiting for evaluate endpoint
+- Draft/published release workflow per environment
+- Rule conditions (`country`, `device`, `app_version_min/max`, `attributes`)
+- Admin what-if evaluator (test published vs draft)
+- Basic observability metrics page (`/admin/observability`)
+- Production publish approval flow (`request -> approve/reject`)
+- Multi-step production approval (`FLAGFORGE_PROD_REQUIRED_APPROVALS`, default 2)
+- Scheduled production publish after final approval
+- Break-glass confirmation (`CONFIRM`) on high-risk actions
+- Environment-level governance policies (required approvals, critical/two-person, break-glass)
+- Critical flags (`is_critical`) with enforced two-person approval for critical changes
+- Approval notifications via email + optional webhook (`FLAGFORGE_APPROVAL_WEBHOOK_URL`)
+- Environment diff view before publish
+- Release snapshots + rollback
+- Cache warmup and benchmark commands (p95 SLO target < 50ms)
+- Audit export (JSONL/CSV), retention pruning, optional SIEM channel
+- Immutable audit checksum chain + verification command
+- Release lineage timeline (request, approve, schedule, publish, rollback)
+- PHP SDK with local cache + polling (`sdk/php/FlagForgeClient.php`)
+
+## Tech
+- Laravel 12.x
+- PHP 8.3+
+- PostgreSQL in `.env.example`
+- PHPUnit feature tests (SQLite in-memory)
+- Breeze auth (React starter kit installed), admin UI implemented with Blade for minimal scope
+
+## Install
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure PostgreSQL in `.env`:
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=flagforge
+DB_USERNAME=postgres
+DB_PASSWORD=
+```
+
+Run setup:
+```bash
+php artisan migrate --seed
+php artisan serve
+```
+
+For production-like local run (recommended):
+```bash
+php artisan queue:work
+php artisan schedule:work
+```
+
+Run tests:
+```bash
+php artisan test
+```
+
+## Seeded Data
+`php artisan migrate --seed` creates:
+- Project: `storefront`
+- Environments: `dev`, `staging`, `prod`
+- Flags:
+  - `search_v2` (disabled)
+  - `new_checkout` (25% rollout in prod)
+  - `special_banner` (target override for `user-123`)
+- Segments:
+  - `beta-testers`
+  - `vip-customers`
+- Demo users:
+  - `admin@flagforge.local` / `password`
+  - `editor@flagforge.local` / `password`
+  - `viewer@flagforge.local` / `password`
+- 1 seeded API key (printed once in terminal during seeding)
+
+## Create API Key (Admin UI)
+1. Login to `/login` as admin user.
+2. Go to project -> `API Keys`.
+3. Create key (shown once).
+
+## Evaluate API
+Endpoint:
+`POST /api/v1/evaluate`
+
+Headers:
+`X-API-Key: <your_key>`
+
+Body:
+```json
+{
+  "environment": "prod",
+  "user": { "key": "user-123" },
+  "flags": ["new_checkout", "search_v2"]
+}
+```
+
+Example:
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/evaluate \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: YOUR_KEY" \
+  -d "{\"environment\":\"prod\",\"user\":{\"key\":\"user-123\"},\"flags\":[\"new_checkout\",\"search_v2\"]}"
+```
+
+Response:
+```json
+{
+  "results": {
+    "new_checkout": { "value": true, "reason": "ROLLOUT_25" },
+    "search_v2": { "value": false, "reason": "DISABLED" }
+  },
+  "meta": {
+    "config_version": 1,
+    "environment": "prod",
+    "project": "storefront"
+  }
+}
+```
+
+## Release Workflow
+- Admin edits are written to `draft` config for an environment.
+- Use `Publish` on project page per environment to move `draft -> published`.
+- Client API always evaluates `published`.
+- Admin "Test Evaluate" supports `mode=draft|published` for what-if verification.
+- For `prod`, publish requires an explicit publish request and admin approval.
+- For `prod`, publish requires multiple admin approvals (default 2).
+- Each publish stores a snapshot; snapshots can be rolled back from the project view.
+
+Configure approval behavior:
+```env
+FLAGFORGE_PROD_REQUIRED_APPROVALS=2
+FLAGFORGE_APPROVAL_WEBHOOK_URL=https://hooks.slack.com/services/...
+FLAGFORGE_AUDIT_RETENTION_DAYS=180
+FLAGFORGE_AUDIT_SIEM_ENABLED=false
+FLAGFORGE_EVAL_P95_SLO_MS=50
+FLAGFORGE_WARM_ON_CACHE_MISS=true
+```
+
+Recommended for scale/performance:
+```env
+CACHE_STORE=redis
+QUEUE_CONNECTION=redis
+```
+
+## Operations Commands
+```bash
+# Execute due scheduled releases
+php artisan flagforge:release:run-scheduled
+
+# Warm compiled cache (all projects/envs, both stages by default)
+php artisan flagforge:cache:warm
+php artisan flagforge:cache:warm --project=storefront --environment=prod --stage=published
+
+# Run local eval benchmark and enforce p95 SLO < 50ms
+php artisan flagforge:benchmark:evaluate --project=storefront --environment=prod --iterations=300
+
+# Prune old audit logs (or rely on scheduler)
+php artisan flagforge:audit:prune --days=180
+
+# Verify immutable audit checksum chain
+php artisan flagforge:audit:verify-chain
+```
+
+## k6 Load Test
+Prerequisite: install k6.
+```bash
+FLAGFORGE_BASE_URL=http://127.0.0.1:8000 \
+FLAGFORGE_API_KEY=YOUR_KEY \
+k6 run performance/k6-evaluate.js
+```
+
+## Security / Compliance
+- High-risk operations require break-glass confirmation (`break_glass=CONFIRM`):
+  - Final production approval
+  - Production rollback
+  - API key revoke
+- Governance policy is configurable per environment from project page.
+- Critical-flag publish requests record `includes_critical_changes` and enforce two-person approval when policy requires it.
+- Audit logs can be exported from `/admin/audit-logs` as JSONL/CSV.
+- Optional SIEM stream writes structured audit events to `storage/logs/siem-*.log`.
+- Release lineage is visible in project page (`Release Lineage`) for traceability.
+
+## SDK
+- PHP SDK file: `sdk/php/FlagForgeClient.php`
+- Usage example: `sdk/php/README.md`
+
+## Notes / Assumptions
+- Only `BOOLEAN` flag type is implemented (MVP).
+- Segment conflict resolution is deterministic by `priority` (lowest wins), then by rule id.
+- API validation errors return:
+```json
+{ "error": { "code": "VALIDATION_ERROR", "message": "...", "details": [] } }
+```
