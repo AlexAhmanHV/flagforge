@@ -19,7 +19,9 @@ class EvaluateApiTest extends TestCase
     use RefreshDatabase;
 
     private string $plainApiKey;
+
     private Project $project;
+
     private \App\Models\Environment $environment;
 
     protected function setUp(): void

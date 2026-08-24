@@ -43,6 +43,7 @@ Artisan::command('flagforge:release:run-scheduled', function (
                     $publisher = $publishRequest->reviewedBy ?: $publishRequest->requestedBy ?: $systemUser;
                     if (! $publisher) {
                         $failed++;
+
                         continue;
                     }
 

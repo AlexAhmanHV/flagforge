@@ -13,9 +13,9 @@ use App\Services\ConfigCacheVersionService;
 use App\Services\EnvironmentReleaseEventLogger;
 use App\Services\EnvironmentReleaseService;
 use App\Services\PublishRequestNotificationService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;
-use Illuminate\Http\Request;
 
 class EnvironmentReleaseController extends Controller
 {

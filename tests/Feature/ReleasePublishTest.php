@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\ApiKey;
+use App\Models\EnvironmentPolicy;
 use App\Models\EnvironmentRelease;
 use App\Models\EnvironmentReleaseSnapshot;
-use App\Models\EnvironmentPolicy;
 use App\Models\FeatureFlag;
 use App\Models\FlagRule;
 use App\Models\Project;

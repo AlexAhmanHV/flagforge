@@ -5,8 +5,8 @@ namespace App\Http\Middleware;
 use App\Models\ApiKey;
 use App\Support\ApiKeyGenerator;
 use Closure;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
 class AuthenticateApiKey
 {

@@ -3,11 +3,11 @@
 namespace App\Services;
 
 use App\Models\Environment;
+use App\Models\EnvironmentPolicy;
 use App\Models\EnvironmentPublishRequest;
 use App\Models\EnvironmentPublishRequestApproval;
 use App\Models\EnvironmentRelease;
 use App\Models\EnvironmentReleaseSnapshot;
-use App\Models\EnvironmentPolicy;
 use App\Models\FlagRule;
 use App\Models\FlagSegmentRule;
 use App\Models\FlagTarget;
@@ -98,8 +98,7 @@ class EnvironmentReleaseService
         User $requester,
         ?string $note = null,
         ?CarbonInterface $scheduledFor = null
-    ): EnvironmentPublishRequest
-    {
+    ): EnvironmentPublishRequest {
         $existing = EnvironmentPublishRequest::query()
             ->where('project_id', $project->id)
             ->where('environment_id', $environment->id)

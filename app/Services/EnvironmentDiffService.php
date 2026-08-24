@@ -49,6 +49,7 @@ class EnvironmentDiffService
                     'draft' => $rule->toArray(),
                     'published' => null,
                 ];
+
                 continue;
             }
 
@@ -76,10 +77,10 @@ class EnvironmentDiffService
     {
         $published = FlagTarget::query()
             ->where('environment_id', $environment->id)
-                ->where('is_published', true)
-                ->with('flag:id,key')
-                ->get()
-                ->keyBy(fn (FlagTarget $t) => "{$t->flag_id}:{$t->user_key}");
+            ->where('is_published', true)
+            ->with('flag:id,key')
+            ->get()
+            ->keyBy(fn (FlagTarget $t) => "{$t->flag_id}:{$t->user_key}");
         $draft = FlagTarget::query()
             ->where('environment_id', $environment->id)
             ->where('is_published', false)
@@ -92,6 +93,7 @@ class EnvironmentDiffService
             $pub = $published->get($key);
             if (! $pub) {
                 $changes[] = ['key' => $key, 'flag_key' => $target->flag?->key, 'type' => 'ADDED_DRAFT', 'draft' => $target->toArray(), 'published' => null];
+
                 continue;
             }
 
@@ -113,10 +115,10 @@ class EnvironmentDiffService
     {
         $published = FlagSegmentRule::query()
             ->where('environment_id', $environment->id)
-                ->where('is_published', true)
-                ->with(['flag:id,key', 'segment:id,name'])
-                ->get()
-                ->keyBy(fn (FlagSegmentRule $r) => "{$r->flag_id}:{$r->segment_id}");
+            ->where('is_published', true)
+            ->with(['flag:id,key', 'segment:id,name'])
+            ->get()
+            ->keyBy(fn (FlagSegmentRule $r) => "{$r->flag_id}:{$r->segment_id}");
         $draft = FlagSegmentRule::query()
             ->where('environment_id', $environment->id)
             ->where('is_published', false)
@@ -136,6 +138,7 @@ class EnvironmentDiffService
                     'draft' => $rule->toArray(),
                     'published' => null,
                 ];
+
                 continue;
             }
 

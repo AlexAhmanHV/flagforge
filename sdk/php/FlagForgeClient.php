@@ -5,9 +5,13 @@ namespace FlagForge\SDK;
 class FlagForgeClient
 {
     private string $baseUrl;
+
     private string $apiKey;
+
     private string $environment;
+
     private int $pollIntervalSeconds;
+
     private array $cache = [];
 
     public function __construct(string $baseUrl, string $apiKey, string $environment = 'prod', int $pollIntervalSeconds = 30)
