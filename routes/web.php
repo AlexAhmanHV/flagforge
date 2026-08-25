@@ -15,9 +15,12 @@ use App\Http\Controllers\Admin\SegmentController;
 use App\Http\Controllers\Admin\TestEvaluationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+Route::get('/status', StatusController::class)->name('status');
 
 Route::get('/dashboard', HomeController::class)->middleware(['auth'])->name('dashboard');
 

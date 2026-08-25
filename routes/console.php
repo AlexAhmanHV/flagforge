@@ -180,7 +180,7 @@ Artisan::command('flagforge:benchmark:evaluate {--project=storefront} {--environ
     $p95 = round($samples[$p95Index], 2);
     $avg = round(array_sum($samples) / count($samples), 2);
     $max = round(max($samples), 2);
-    $target = 50.0;
+    $target = (float) config('flagforge.performance.evaluate_p95_slo_ms', 50);
 
     $this->table(
         ['metric', 'value'],
@@ -194,6 +194,17 @@ Artisan::command('flagforge:benchmark:evaluate {--project=storefront} {--environ
             ['slo_status', $p95 <= $target ? 'PASS' : 'FAIL'],
         ]
     );
+
+    Cache::put('ff:status:benchmark', [
+        'iterations' => $iterations,
+        'flags_per_eval' => count($flags),
+        'avg_ms' => $avg,
+        'p95_ms' => $p95,
+        'max_ms' => $max,
+        'slo_target_ms' => $target,
+        'slo_status' => $p95 <= $target ? 'PASS' : 'FAIL',
+        'ran_at' => now()->toIso8601String(),
+    ], now()->addDays(2));
 
     return $p95 <= $target ? self::SUCCESS : self::FAILURE;
 })->purpose('Run local evaluate benchmark and verify p95 SLO (< 50ms).');
@@ -237,9 +248,18 @@ Artisan::command('flagforge:audit:verify-chain', function (): int {
 
     $this->info("Audit chain verification complete. processed={$processed}, invalid={$invalid}");
 
+    Cache::put('ff:status:audit_chain', [
+        'processed' => $processed,
+        'invalid' => $invalid,
+        'status' => $invalid === 0 ? 'VERIFIED' : 'BROKEN',
+        'ran_at' => now()->toIso8601String(),
+    ], now()->addDays(2));
+
     return $invalid === 0 ? self::SUCCESS : self::FAILURE;
 })->purpose('Verify immutable checksum chain for audit logs.');
 
 Schedule::command('flagforge:release:run-scheduled')->everyMinute()->withoutOverlapping();
 Schedule::command('flagforge:cache:warm --stage=published')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('flagforge:audit:prune')->dailyAt('02:15')->withoutOverlapping();
+Schedule::command('flagforge:audit:verify-chain')->hourly()->withoutOverlapping();
+Schedule::command('flagforge:benchmark:evaluate')->hourly()->withoutOverlapping();
