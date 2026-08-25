@@ -26,12 +26,22 @@ FlagForge is a Laravel 12 feature-flag control plane with:
 - Release lineage timeline (request, approve, schedule, publish, rollback)
 - PHP SDK with local cache + polling (`sdk/php/FlagForgeClient.php`)
 
+## Screenshots
+
+<img src="docs/screenshots/login.png" width="700" alt="Sign-in page with the FlagForge control plane hero" />
+
+<img src="docs/screenshots/project-environments.png" width="700" alt="Per-environment release workflow: policy, publish, snapshots, and test evaluation" />
+
+<img src="docs/screenshots/flag-rollout.png" width="700" alt="Flag detail page showing a 25% prod rollout, a critical-flag marker, and a beta-testers segment rule" />
+
+<img src="docs/screenshots/audit-log.png" width="700" alt="Audit log entry with its checksum, proving the immutable chain" />
+
 ## Tech
 - Laravel 12.x
 - PHP 8.3+
 - PostgreSQL in `.env.example`
 - PHPUnit feature tests (SQLite in-memory)
-- Breeze auth (React starter kit installed), admin UI implemented with Blade for minimal scope
+- Server-rendered Blade throughout (auth pages and admin UI alike) — no frontend build step, no Node dependency
 
 ## Install
 ```bash
