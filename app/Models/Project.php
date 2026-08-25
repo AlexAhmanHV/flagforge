@@ -43,4 +43,9 @@ class Project extends Model
     {
         return $this->hasMany(EnvironmentReleaseEvent::class);
     }
+
+    public function webhookEndpoints(): HasMany
+    {
+        return $this->hasMany(WebhookEndpoint::class);
+    }
 }

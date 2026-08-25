@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ObservabilityController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SegmentController;
 use App\Http\Controllers\Admin\TestEvaluationController;
+use App\Http\Controllers\Admin\WebhookEndpointController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StatusController;
@@ -66,6 +67,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/projects/{project}/environments/{environment}/publish-requests/{publishRequest}/reject', [EnvironmentReleaseController::class, 'reject'])->name('publish-requests.reject');
         Route::post('/projects/{project}/environments/{environment}/publish', [EnvironmentReleaseController::class, 'publish'])->name('environments.publish');
         Route::post('/projects/{project}/environments/{environment}/snapshots/{snapshot}/rollback', [EnvironmentReleaseController::class, 'rollback'])->name('environments.rollback');
+
+        Route::get('/projects/{project}/webhooks', [WebhookEndpointController::class, 'index'])->name('webhooks.index');
+        Route::post('/projects/{project}/webhooks', [WebhookEndpointController::class, 'store'])->name('webhooks.store');
+        Route::delete('/projects/{project}/webhooks/{webhookEndpoint}', [WebhookEndpointController::class, 'destroy'])->name('webhooks.destroy');
 
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
         Route::get('/audit-logs/export', [AuditLogController::class, 'export'])->name('audit.export');

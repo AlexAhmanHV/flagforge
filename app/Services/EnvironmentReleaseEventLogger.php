@@ -10,6 +10,8 @@ use App\Models\User;
 
 class EnvironmentReleaseEventLogger
 {
+    public function __construct(private WebhookDispatcher $webhookDispatcher) {}
+
     public function log(
         Environment $environment,
         string $eventType,
@@ -27,5 +29,7 @@ class EnvironmentReleaseEventLogger
             'event_type' => $eventType,
             'metadata' => $metadata,
         ]);
+
+        $this->webhookDispatcher->dispatchForReleaseEvent($environment, $eventType, $metadata);
     }
 }
