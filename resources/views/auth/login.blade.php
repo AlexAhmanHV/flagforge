@@ -32,6 +32,13 @@
                 </div>
             @endif
 
+            @if(config('flagforge.demo_mode'))
+                <div class="demo-hint">
+                    <strong>This is a live portfolio demo.</strong>
+                    Log in with <code>admin@flagforge.local</code> / <code>password</code> — full admin access, read-only intent.
+                </div>
+            @endif
+
             <form class="login-form" method="POST" action="{{ route('login') }}">
                 @csrf
                 <label>Email
