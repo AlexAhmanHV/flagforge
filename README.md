@@ -204,6 +204,32 @@ k6 run performance/k6-evaluate.js
 ## SDK
 - PHP SDK file: `sdk/php/FlagForgeClient.php`
 - Usage example: `sdk/php/README.md`
+- JS SDK (no build step, single file): `public/sdk/flagforge.js`, served directly from any running instance.
+```html
+<script src="https://your-flagforge-instance.example.com/sdk/flagforge.js"></script>
+<script>
+  const client = new FlagForge.Client({
+    apiKey: 'ff_your_api_key',
+    baseUrl: 'https://your-flagforge-instance.example.com',
+  });
+
+  const results = await client.evaluate('prod', 'user-123', ['new_checkout']);
+  if (results.new_checkout.value) {
+    // ...
+  }
+</script>
+```
+
+## Webhooks
+Register a URL per project (`Project → Webhooks` in the admin UI) to get notified when a published config changes, instead of polling `/v1/config`. FlagForge fires a signed POST on publish (direct, approved, or scheduled) and rollback:
+```
+POST https://your-app.example.com/webhooks/flagforge
+X-FlagForge-Event: environment.published
+X-FlagForge-Signature: sha256=<hmac-sha256 of the raw body, keyed with the endpoint's secret>
+
+{"event": "environment.published", "project": "storefront", "environment": "prod", "version": 4, "occurred_at": "2026-08-25T12:00:00+00:00"}
+```
+Verify the signature server-side with `hash_hmac('sha256', $rawBody, $secret)` before trusting the payload. Delivery is queued (`DeliverWebhookJob`, 3 attempts with backoff) and logged per endpoint in the admin UI.
 
 ## Notes / Assumptions
 - Only `BOOLEAN` flag type is implemented (MVP).
