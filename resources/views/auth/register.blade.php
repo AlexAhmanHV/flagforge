@@ -12,16 +12,7 @@
 </head>
 <body class="login-page">
     <div class="login-shell">
-        <section class="login-hero card">
-            <p class="login-kicker">FLAGFORGE CONTROL PLANE</p>
-            <h1>Ship features with control, not guesswork.</h1>
-            <p class="muted">Manage rollouts, targeting, and environment safety from one place.</p>
-            <ul class="login-points">
-                <li>Project-scoped API keys and audit trails</li>
-                <li>Stable rollout hashing and segment targeting</li>
-                <li>RBAC-aware admin workflows for teams</li>
-            </ul>
-        </section>
+        @include('auth.partials.hero')
 
         <section class="login-panel card">
             <h2>Create Account</h2>
