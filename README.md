@@ -1,5 +1,7 @@
 # FlagForge
 
+**Live:** [flagforge-ira0.onrender.com](https://flagforge-ira0.onrender.com) · **Status page:** [flagforge-ira0.onrender.com/status](https://flagforge-ira0.onrender.com/status) (live p95 SLO, cache hit rate, audit-chain verification)
+
 FlagForge is a Laravel 12 feature-flag control plane with:
 - Admin UI for projects, environments, flags, targets, segments, API keys, and audit logs
 - Secure client API key authentication
@@ -24,7 +26,9 @@ FlagForge is a Laravel 12 feature-flag control plane with:
 - Audit export (JSONL/CSV), retention pruning, optional SIEM channel
 - Immutable audit checksum chain + verification command
 - Release lineage timeline (request, approve, schedule, publish, rollback)
-- PHP SDK with local cache + polling (`sdk/php/FlagForgeClient.php`)
+- PHP SDK with local cache + polling (`sdk/php/FlagForgeClient.php`) and a dependency-free JS SDK (`public/sdk/flagforge.js`)
+- Signed outbound webhooks on publish/rollback (HMAC-SHA256, queued delivery, per-endpoint delivery log)
+- Public status page surfacing live SLO, cache hit rate, and audit-chain integrity (`/status`)
 
 ## Screenshots
 
