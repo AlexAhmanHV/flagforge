@@ -225,7 +225,7 @@ Artisan::command('flagforge:audit:verify-chain', function (): int {
 
     AuditLog::query()->orderBy('id')->chunkById(500, function ($logs) use (&$previous, &$processed, &$invalid): void {
         foreach ($logs as $log) {
-            $payload = json_encode([
+            $payload = AuditLogger::canonicalPayload([
                 'actor_user_id' => $log->actor_user_id,
                 'action' => $log->action,
                 'entity_type' => $log->entity_type,
@@ -233,7 +233,7 @@ Artisan::command('flagforge:audit:verify-chain', function (): int {
                 'before' => $log->before,
                 'after' => $log->after,
                 'created_at' => optional($log->created_at)->toIso8601String(),
-            ], JSON_UNESCAPED_SLASHES);
+            ]);
             $expected = hash('sha256', ($previous ?: 'GENESIS').'|'.$payload);
 
             if ($log->previous_checksum !== $previous || $log->checksum !== $expected) {
