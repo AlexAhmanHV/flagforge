@@ -8,6 +8,31 @@
         <a class="chip-link" href="{{ route('admin.api-keys.index', $project) }}">API Keys</a>
         <a class="chip-link" href="{{ route('admin.webhooks.index', $project) }}">Webhooks</a>
     </div>
+
+    @unless($onboarding['complete'])
+        <div class="card section-card onboarding-card">
+            <h3>Getting started</h3>
+            <p class="muted">Three steps to see a flag control a real API response.</p>
+            <ul class="onboarding-steps">
+                <li>
+                    <span class="badge {{ $onboarding['has_flags'] ? 'badge-on' : 'badge-off' }}">{{ $onboarding['has_flags'] ? 'done' : '1' }}</span>
+                    <span>Create your first flag</span>
+                    <a class="chip-link" href="{{ route('admin.flags.index', $project) }}">{{ $onboarding['has_flags'] ? 'View flags' : 'Create a flag' }}</a>
+                </li>
+                <li>
+                    <span class="badge {{ $onboarding['has_enabled_rule'] ? 'badge-on' : 'badge-off' }}">{{ $onboarding['has_enabled_rule'] ? 'done' : '2' }}</span>
+                    <span>Turn it on for an environment</span>
+                    <a class="chip-link" href="{{ route('admin.flags.index', $project) }}">Open a flag</a>
+                </li>
+                <li>
+                    <span class="badge {{ $onboarding['has_api_key'] ? 'badge-on' : 'badge-off' }}">{{ $onboarding['has_api_key'] ? 'done' : '3' }}</span>
+                    <span>Get an API key and call <code>/v1/evaluate</code></span>
+                    <a class="chip-link" href="{{ route('admin.api-keys.index', $project) }}">{{ $onboarding['has_api_key'] ? 'View API keys' : 'Create an API key' }}</a>
+                </li>
+            </ul>
+        </div>
+    @endunless
+
     <div class="split">
         <div class="card stack">
             <h3>Environments</h3>

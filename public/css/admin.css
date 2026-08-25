@@ -458,6 +458,36 @@ button:hover {
     margin-top: 4px;
 }
 
+.onboarding-card {
+    border-color: var(--ok-line);
+    background: linear-gradient(180deg, #ffffff, #f5fdfb);
+}
+
+.onboarding-steps {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.onboarding-steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.onboarding-steps li > span:nth-child(2) {
+    flex: 1 1 auto;
+}
+
+.onboarding-steps .badge {
+    min-width: 20px;
+    text-align: center;
+}
+
 .demo-hint {
     font-size: 0.88rem;
     color: var(--brand-ink);

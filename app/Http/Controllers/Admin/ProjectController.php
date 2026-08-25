@@ -9,6 +9,7 @@ use App\Models\EnvironmentPublishRequest;
 use App\Models\EnvironmentRelease;
 use App\Models\EnvironmentReleaseEvent;
 use App\Models\EnvironmentReleaseSnapshot;
+use App\Models\FlagRule;
 use App\Models\Project;
 use App\Models\ProjectMembership;
 use App\Services\AuditLogger;
@@ -66,8 +67,21 @@ class ProjectController extends Controller
     {
         $this->authorize('view-project', $project);
 
+        $hasFlags = $project->flags()->exists();
+        $hasEnabledRule = FlagRule::query()
+            ->whereHas('flag', fn ($query) => $query->where('project_id', $project->id))
+            ->where('enabled', true)
+            ->exists();
+        $hasApiKey = $project->apiKeys()->exists();
+
         return view('admin.projects.show', [
             'project' => $project->load('environments.release'),
+            'onboarding' => [
+                'has_flags' => $hasFlags,
+                'has_enabled_rule' => $hasEnabledRule,
+                'has_api_key' => $hasApiKey,
+                'complete' => $hasFlags && $hasEnabledRule && $hasApiKey,
+            ],
             'releases' => EnvironmentRelease::query()
                 ->whereIn('environment_id', $project->environments->pluck('id'))
                 ->get()
