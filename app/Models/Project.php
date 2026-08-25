@@ -48,4 +48,9 @@ class Project extends Model
     {
         return $this->hasMany(WebhookEndpoint::class);
     }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(ProjectInvitation::class);
+    }
 }

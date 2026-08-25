@@ -11,10 +11,12 @@ use App\Http\Controllers\Admin\FlagSegmentRuleController;
 use App\Http\Controllers\Admin\FlagTargetController;
 use App\Http\Controllers\Admin\ObservabilityController;
 use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ProjectMembershipController;
 use App\Http\Controllers\Admin\SegmentController;
 use App\Http\Controllers\Admin\TestEvaluationController;
 use App\Http\Controllers\Admin\WebhookEndpointController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +24,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/status', StatusController::class)->name('status');
+
+Route::get('/invitations/{token}', [InvitationController::class, 'show'])->name('invitations.show');
 
 Route::get('/dashboard', HomeController::class)->middleware(['auth'])->name('dashboard');
 
@@ -71,6 +75,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/{project}/webhooks', [WebhookEndpointController::class, 'index'])->name('webhooks.index');
         Route::post('/projects/{project}/webhooks', [WebhookEndpointController::class, 'store'])->name('webhooks.store');
         Route::delete('/projects/{project}/webhooks/{webhookEndpoint}', [WebhookEndpointController::class, 'destroy'])->name('webhooks.destroy');
+
+        Route::get('/projects/{project}/members', [ProjectMembershipController::class, 'index'])->name('members.index');
+        Route::post('/projects/{project}/members', [ProjectMembershipController::class, 'store'])->name('members.store');
+        Route::patch('/projects/{project}/members/{membership}', [ProjectMembershipController::class, 'updateRole'])->name('members.update-role');
+        Route::delete('/projects/{project}/members/{membership}', [ProjectMembershipController::class, 'destroy'])->name('members.destroy');
+        Route::delete('/projects/{project}/invitations/{invitation}', [ProjectMembershipController::class, 'destroyInvitation'])->name('members.invitations.destroy');
 
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit.index');
         Route::get('/audit-logs/export', [AuditLogController::class, 'export'])->name('audit.export');

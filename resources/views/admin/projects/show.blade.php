@@ -7,6 +7,7 @@
         <a class="chip-link" href="{{ route('admin.segments.index', $project) }}">Segments</a>
         <a class="chip-link" href="{{ route('admin.api-keys.index', $project) }}">API Keys</a>
         <a class="chip-link" href="{{ route('admin.webhooks.index', $project) }}">Webhooks</a>
+        <a class="chip-link" href="{{ route('admin.members.index', $project) }}">Members</a>
     </div>
 
     @unless($onboarding['complete'])
