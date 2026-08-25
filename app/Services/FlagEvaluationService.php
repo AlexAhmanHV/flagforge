@@ -74,6 +74,7 @@ class FlagEvaluationService
                 ->with([
                     'rules' => fn ($q) => $q->where('environment_id', $environment->id)->where('is_published', $isPublished),
                     'targets' => fn ($q) => $q->where('environment_id', $environment->id)->where('is_published', $isPublished),
+                    'variants' => fn ($q) => $q->where('environment_id', $environment->id)->where('is_published', $isPublished)->orderBy('sort_order')->orderBy('id'),
                 ])
                 ->orderBy('key')
                 ->get();
@@ -90,18 +91,27 @@ class FlagEvaluationService
 
             $rulesByFlag = $flags->mapWithKeys(function ($flag) {
                 $rule = $flag->rules->first();
+                $isString = $flag->type === 'STRING';
 
                 return [$flag->key => [
                     'id' => $flag->id,
                     'key' => $flag->key,
+                    'type' => $flag->type,
                     'archived' => ! is_null($flag->archived_at),
                     'rule' => $rule ? [
                         'enabled' => (bool) $rule->enabled,
                         'rollout_percentage' => (int) $rule->rollout_percentage,
                         'salt' => $rule->salt,
+                        'default_value' => $rule->default_value,
                         'conditions' => $rule->conditions ?? [],
                     ] : null,
-                    'targets' => $flag->targets->mapWithKeys(fn ($target) => [$target->user_key => (bool) $target->value])->all(),
+                    'targets' => $flag->targets->mapWithKeys(fn ($target) => [
+                        $target->user_key => $isString ? $target->string_value : (bool) $target->value,
+                    ])->all(),
+                    'variants' => $isString ? $flag->variants->map(fn ($variant) => [
+                        'value' => $variant->value,
+                        'weight' => (int) $variant->weight,
+                    ])->all() : [],
                     'segment_rules' => [],
                 ]];
             })->all();
@@ -112,11 +122,12 @@ class FlagEvaluationService
                     continue;
                 }
 
+                $isString = $rulesByFlag[$flagKey]['type'] === 'STRING';
                 $rulesByFlag[$flagKey]['segment_rules'][] = [
                     'id' => (int) $segmentRule->id,
                     'segment_id' => (int) $segmentRule->segment_id,
                     'name' => $segmentRule->segment->name,
-                    'value' => (bool) $segmentRule->value,
+                    'value' => $isString ? $segmentRule->string_value : (bool) $segmentRule->value,
                     'priority' => (int) $segmentRule->priority,
                     'member_set' => array_fill_keys($segmentRule->segment->members->pluck('user_key')->all(), true),
                 ];
@@ -135,17 +146,20 @@ class FlagEvaluationService
             return ['value' => false, 'reason' => 'FLAG_NOT_FOUND'];
         }
 
+        $isString = $flag['type'] === 'STRING';
+        $rule = $flag['rule'];
+        $disabledValue = $isString ? ($rule['default_value'] ?? null) : false;
+
         if ($flag['archived']) {
-            return ['value' => false, 'reason' => 'ARCHIVED'];
+            return ['value' => $disabledValue, 'reason' => 'ARCHIVED'];
         }
 
-        $rule = $flag['rule'];
         if (! $rule || ! $rule['enabled']) {
-            return ['value' => false, 'reason' => 'DISABLED'];
+            return ['value' => $disabledValue, 'reason' => 'DISABLED'];
         }
 
         if (! $this->matchesConditions($rule['conditions'] ?? [], $context)) {
-            return ['value' => false, 'reason' => 'CONDITION_MISMATCH'];
+            return ['value' => $disabledValue, 'reason' => 'CONDITION_MISMATCH'];
         }
 
         if (array_key_exists($userKey, $flag['targets'])) {
@@ -158,17 +172,45 @@ class FlagEvaluationService
             }
         }
 
+        $bucket = $this->bucket($rule['salt'], $userKey);
+
+        if ($isString) {
+            $variant = $this->pickVariant($flag['variants'], $bucket);
+            if ($variant === null) {
+                return ['value' => $disabledValue, 'reason' => 'NO_VARIANT_MATCH'];
+            }
+
+            return ['value' => $variant, 'reason' => 'ROLLOUT_VARIANT:'.$variant];
+        }
+
         $rollout = max(0, min(100, (int) $rule['rollout_percentage']));
         if ($rollout === 0) {
             return ['value' => false, 'reason' => 'ROLLOUT_0'];
         }
 
-        $bucket = $this->bucket($rule['salt'], $userKey);
-
         return [
             'value' => $bucket < $rollout,
             'reason' => 'ROLLOUT_'.$rollout,
         ];
+    }
+
+    /**
+     * Pick a variant for a STRING flag by walking its weighted ranges in
+     * order and returning the first one whose cumulative range contains the
+     * bucket (0-99). Returns null if the flag has no variants or the
+     * weights don't cover the bucket (e.g. they sum to less than 100).
+     */
+    private function pickVariant(array $variants, int $bucket): ?string
+    {
+        $cumulative = 0;
+        foreach ($variants as $variant) {
+            $cumulative += max(0, min(100, (int) $variant['weight']));
+            if ($bucket < $cumulative) {
+                return $variant['value'];
+            }
+        }
+
+        return null;
     }
 
     private function matchesConditions(array $conditions, array $context): bool

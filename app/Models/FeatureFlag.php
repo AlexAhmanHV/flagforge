@@ -39,4 +39,14 @@ class FeatureFlag extends Model
     {
         return $this->hasMany(FlagTarget::class, 'flag_id');
     }
+
+    public function variants(): HasMany
+    {
+        return $this->hasMany(FlagVariant::class, 'flag_id');
+    }
+
+    public function isString(): bool
+    {
+        return $this->type === 'STRING';
+    }
 }

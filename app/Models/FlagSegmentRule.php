@@ -15,6 +15,7 @@ class FlagSegmentRule extends Model
         'is_published',
         'segment_id',
         'value',
+        'string_value',
         'priority',
         'created_at',
     ];

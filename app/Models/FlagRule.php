@@ -14,6 +14,7 @@ class FlagRule extends Model
         'enabled',
         'rollout_percentage',
         'salt',
+        'default_value',
         'conditions',
         'updated_by_user_id',
     ];

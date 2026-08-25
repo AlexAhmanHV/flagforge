@@ -24,7 +24,7 @@ class StoreFeatureFlagRequest extends FormRequest
         return [
             'key' => ['required', 'string', 'max:100'],
             'description' => ['nullable', 'string', 'max:2000'],
-            'type' => ['required', 'in:BOOLEAN'],
+            'type' => ['required', 'in:BOOLEAN,STRING'],
             'is_critical' => ['nullable', 'boolean'],
         ];
     }

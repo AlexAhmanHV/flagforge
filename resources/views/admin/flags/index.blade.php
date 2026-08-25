@@ -11,7 +11,12 @@
                 @csrf
                 <label>Key <input type="text" name="key" required></label>
                 <label>Description <input type="text" name="description"></label>
-                <input type="hidden" name="type" value="BOOLEAN">
+                <label>Type
+                    <select name="type">
+                        <option value="BOOLEAN">Boolean (on/off)</option>
+                        <option value="STRING">String (multivariate)</option>
+                    </select>
+                </label>
                 <label class="checkline"><input type="hidden" name="is_critical" value="0"><input type="checkbox" name="is_critical" value="1"> Critical flag</label>
                 <button type="submit">Create Flag</button>
             </form>

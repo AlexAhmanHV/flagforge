@@ -15,6 +15,7 @@ class FlagTarget extends Model
         'is_published',
         'user_key',
         'value',
+        'string_value',
         'created_at',
     ];
 

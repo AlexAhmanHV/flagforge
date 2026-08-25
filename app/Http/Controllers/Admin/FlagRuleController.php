@@ -35,6 +35,7 @@ class FlagRuleController extends Controller
                 'enabled' => $rule->enabled,
                 'rollout_percentage' => $rule->rollout_percentage,
                 'salt' => $rule->salt,
+                'default_value' => $rule->default_value,
                 'conditions' => $rule->conditions,
                 'updated_by_user_id' => $request->user()->id,
             ]
@@ -56,6 +57,7 @@ class FlagRuleController extends Controller
         $draftRule->update([
             'enabled' => $request->boolean('enabled'),
             'rollout_percentage' => (int) $request->integer('rollout_percentage'),
+            'default_value' => $flag->isString() ? $request->input('default_value') ?: null : null,
             'conditions' => $conditions !== [] ? $conditions : null,
             'updated_by_user_id' => $request->user()->id,
         ]);
@@ -85,6 +87,7 @@ class FlagRuleController extends Controller
                 'enabled' => $rule->enabled,
                 'rollout_percentage' => $rule->rollout_percentage,
                 'salt' => $rule->salt,
+                'default_value' => $rule->default_value,
                 'conditions' => $rule->conditions,
                 'updated_by_user_id' => request()->user()->id,
             ]

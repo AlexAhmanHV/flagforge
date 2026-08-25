@@ -30,7 +30,7 @@ class FeatureFlagController extends Controller
         $flag = $project->flags()->create([
             'key' => $payload['key'],
             'description' => $payload['description'] ?? null,
-            'type' => 'BOOLEAN',
+            'type' => $payload['type'],
             'is_critical' => (bool) ($payload['is_critical'] ?? false),
         ]);
 
@@ -86,6 +86,7 @@ class FeatureFlagController extends Controller
                 ->orderBy('priority')
                 ->orderBy('id')
                 ->get(),
+            'variants' => \App\Models\FlagVariant::query()->with('environment')->where('flag_id', $flag->id)->where('is_published', false)->orderBy('environment_id')->orderBy('sort_order')->orderBy('id')->get(),
         ]);
     }
 

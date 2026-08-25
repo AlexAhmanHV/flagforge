@@ -11,6 +11,7 @@ use App\Models\EnvironmentReleaseSnapshot;
 use App\Models\FlagRule;
 use App\Models\FlagSegmentRule;
 use App\Models\FlagTarget;
+use App\Models\FlagVariant;
 use App\Models\Project;
 use App\Models\User;
 use Carbon\CarbonInterface;
@@ -52,6 +53,7 @@ class EnvironmentReleaseService
                             'enabled' => $published->enabled,
                             'rollout_percentage' => $published->rollout_percentage,
                             'salt' => $published->salt,
+                            'default_value' => $published->default_value,
                             'conditions' => $published->conditions,
                             'updated_by_user_id' => $published->updated_by_user_id,
                         ]
@@ -69,7 +71,7 @@ class EnvironmentReleaseService
                             'user_key' => $published->user_key,
                             'is_published' => false,
                         ],
-                        ['value' => $published->value]
+                        ['value' => $published->value, 'string_value' => $published->string_value]
                     );
                 });
 
@@ -84,8 +86,23 @@ class EnvironmentReleaseService
                             'segment_id' => $published->segment_id,
                             'is_published' => false,
                         ],
-                        ['value' => $published->value, 'priority' => $published->priority]
+                        ['value' => $published->value, 'string_value' => $published->string_value, 'priority' => $published->priority]
                     );
+                });
+
+            FlagVariant::query()->where('environment_id', $environment->id)->where('is_published', false)->delete();
+            FlagVariant::query()
+                ->where('environment_id', $environment->id)
+                ->where('is_published', true)
+                ->each(function (FlagVariant $published): void {
+                    FlagVariant::query()->create([
+                        'flag_id' => $published->flag_id,
+                        'environment_id' => $published->environment_id,
+                        'is_published' => false,
+                        'value' => $published->value,
+                        'weight' => $published->weight,
+                        'sort_order' => $published->sort_order,
+                    ]);
                 });
 
             $release->update(['draft_version' => $release->draft_version + 1]);
@@ -271,17 +288,22 @@ class EnvironmentReleaseService
             'rules' => FlagRule::query()
                 ->where('environment_id', $environment->id)
                 ->where('is_published', $published)
-                ->get(['flag_id', 'enabled', 'rollout_percentage', 'salt', 'conditions', 'updated_by_user_id'])
+                ->get(['flag_id', 'enabled', 'rollout_percentage', 'salt', 'default_value', 'conditions', 'updated_by_user_id'])
                 ->toArray(),
             'targets' => FlagTarget::query()
                 ->where('environment_id', $environment->id)
                 ->where('is_published', $published)
-                ->get(['flag_id', 'user_key', 'value'])
+                ->get(['flag_id', 'user_key', 'value', 'string_value'])
                 ->toArray(),
             'segment_rules' => FlagSegmentRule::query()
                 ->where('environment_id', $environment->id)
                 ->where('is_published', $published)
-                ->get(['flag_id', 'segment_id', 'value', 'priority'])
+                ->get(['flag_id', 'segment_id', 'value', 'string_value', 'priority'])
+                ->toArray(),
+            'variants' => FlagVariant::query()
+                ->where('environment_id', $environment->id)
+                ->where('is_published', $published)
+                ->get(['flag_id', 'value', 'weight', 'sort_order'])
                 ->toArray(),
         ];
     }
@@ -291,6 +313,7 @@ class EnvironmentReleaseService
         FlagRule::query()->where('environment_id', $environment->id)->where('is_published', $published)->delete();
         FlagTarget::query()->where('environment_id', $environment->id)->where('is_published', $published)->delete();
         FlagSegmentRule::query()->where('environment_id', $environment->id)->where('is_published', $published)->delete();
+        FlagVariant::query()->where('environment_id', $environment->id)->where('is_published', $published)->delete();
 
         foreach (($payload['rules'] ?? []) as $rule) {
             FlagRule::query()->create([
@@ -300,6 +323,7 @@ class EnvironmentReleaseService
                 'enabled' => $rule['enabled'],
                 'rollout_percentage' => $rule['rollout_percentage'],
                 'salt' => $rule['salt'],
+                'default_value' => $rule['default_value'] ?? null,
                 'conditions' => $rule['conditions'] ?? null,
                 'updated_by_user_id' => $rule['updated_by_user_id'] ?? null,
             ]);
@@ -312,6 +336,7 @@ class EnvironmentReleaseService
                 'is_published' => $published,
                 'user_key' => $target['user_key'],
                 'value' => $target['value'],
+                'string_value' => $target['string_value'] ?? null,
             ]);
         }
 
@@ -322,7 +347,19 @@ class EnvironmentReleaseService
                 'is_published' => $published,
                 'segment_id' => $segmentRule['segment_id'],
                 'value' => $segmentRule['value'],
+                'string_value' => $segmentRule['string_value'] ?? null,
                 'priority' => $segmentRule['priority'] ?? 100,
+            ]);
+        }
+
+        foreach (($payload['variants'] ?? []) as $variant) {
+            FlagVariant::query()->create([
+                'flag_id' => $variant['flag_id'],
+                'environment_id' => $environment->id,
+                'is_published' => $published,
+                'value' => $variant['value'],
+                'weight' => $variant['weight'] ?? 0,
+                'sort_order' => $variant['sort_order'] ?? 0,
             ]);
         }
     }
@@ -380,6 +417,7 @@ class EnvironmentReleaseService
                 $pub->enabled !== $rule->enabled ||
                 $pub->rollout_percentage !== $rule->rollout_percentage ||
                 $pub->salt !== $rule->salt ||
+                $pub->default_value !== $rule->default_value ||
                 json_encode($pub->conditions) !== json_encode($rule->conditions)
             ) {
                 return true;
@@ -409,7 +447,7 @@ class EnvironmentReleaseService
         }
         foreach ($draftTargets as $key => $target) {
             $pub = $publishedTargets->get($key);
-            if (! $pub || $pub->value !== $target->value) {
+            if (! $pub || $pub->value !== $target->value || $pub->string_value !== $target->string_value) {
                 return true;
             }
         }
@@ -431,7 +469,7 @@ class EnvironmentReleaseService
         }
         foreach ($draftSegmentRules as $key => $rule) {
             $pub = $publishedSegmentRules->get($key);
-            if (! $pub || $pub->value !== $rule->value || $pub->priority !== $rule->priority) {
+            if (! $pub || $pub->value !== $rule->value || $pub->string_value !== $rule->string_value || $pub->priority !== $rule->priority) {
                 return true;
             }
         }

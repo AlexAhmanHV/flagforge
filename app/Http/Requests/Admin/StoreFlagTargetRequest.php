@@ -21,10 +21,13 @@ class StoreFlagTargetRequest extends FormRequest
      */
     public function rules(): array
     {
+        $isString = $this->route('flag')?->isString();
+
         return [
             'environment_id' => ['required', 'integer', 'exists:environments,id'],
             'user_key' => ['required', 'string', 'max:255'],
-            'value' => ['required', 'boolean'],
+            'value' => [$isString ? 'prohibited' : 'required', 'boolean'],
+            'string_value' => [$isString ? 'required' : 'prohibited', 'string', 'max:255'],
         ];
     }
 }

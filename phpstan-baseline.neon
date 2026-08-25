@@ -57,6 +57,18 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
 			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Admin/FlagVariantController.php
+
+		-
+			message: '#^Parameter \#1 \$environment of method App\\Services\\EnvironmentReleaseService\:\:ensureDraftExists\(\) expects App\\Models\\Environment, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Admin/FlagVariantController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Admin/ProjectController.php
 
@@ -224,6 +236,18 @@ parameters:
 
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$targets\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/FlagEvaluationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/FlagEvaluationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$variants\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Services/FlagEvaluationService.php

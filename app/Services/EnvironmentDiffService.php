@@ -57,6 +57,7 @@ class EnvironmentDiffService
                 $pub->enabled !== $rule->enabled ||
                 $pub->rollout_percentage !== $rule->rollout_percentage ||
                 $pub->salt !== $rule->salt ||
+                $pub->default_value !== $rule->default_value ||
                 json_encode($pub->conditions) !== json_encode($rule->conditions)
             ) {
                 $changes[] = [
@@ -97,7 +98,7 @@ class EnvironmentDiffService
                 continue;
             }
 
-            if ($pub->value !== $target->value) {
+            if ($pub->value !== $target->value || $pub->string_value !== $target->string_value) {
                 $changes[] = ['key' => $key, 'flag_key' => $target->flag?->key, 'type' => 'CHANGED', 'draft' => $target->toArray(), 'published' => $pub->toArray()];
             }
         }
@@ -142,7 +143,7 @@ class EnvironmentDiffService
                 continue;
             }
 
-            if ($pub->value !== $rule->value || $pub->priority !== $rule->priority) {
+            if ($pub->value !== $rule->value || $pub->string_value !== $rule->string_value || $pub->priority !== $rule->priority) {
                 $changes[] = [
                     'key' => $key,
                     'flag_key' => $rule->flag?->key,

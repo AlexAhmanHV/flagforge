@@ -34,7 +34,9 @@ class FlagTargetController extends Controller
                 'user_key' => $request->string('user_key')->toString(),
                 'is_published' => false,
             ],
-            ['value' => $request->boolean('value')]
+            $flag->isString()
+                ? ['value' => null, 'string_value' => $request->string('string_value')->toString()]
+                : ['value' => $request->boolean('value'), 'string_value' => null]
         );
 
         $cacheVersionService->bump($project->id, $target->environment_id);

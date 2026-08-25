@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\FeatureFlagController;
 use App\Http\Controllers\Admin\FlagRuleController;
 use App\Http\Controllers\Admin\FlagSegmentRuleController;
 use App\Http\Controllers\Admin\FlagTargetController;
+use App\Http\Controllers\Admin\FlagVariantController;
 use App\Http\Controllers\Admin\ObservabilityController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectMembershipController;
@@ -52,6 +53,9 @@ Route::middleware('auth')->group(function () {
 
         Route::post('/projects/{project}/flags/{flag}/segment-rules', [FlagSegmentRuleController::class, 'store'])->name('segment-rules.store');
         Route::delete('/projects/{project}/flags/{flag}/segment-rules/{segmentRule}', [FlagSegmentRuleController::class, 'destroy'])->name('segment-rules.destroy');
+
+        Route::post('/projects/{project}/flags/{flag}/variants', [FlagVariantController::class, 'store'])->name('variants.store');
+        Route::delete('/projects/{project}/flags/{flag}/variants/{variant}', [FlagVariantController::class, 'destroy'])->name('variants.destroy');
 
         Route::get('/projects/{project}/segments', [SegmentController::class, 'index'])->name('segments.index');
         Route::post('/projects/{project}/segments', [SegmentController::class, 'store'])->name('segments.store');

@@ -142,6 +142,8 @@ Response:
 }
 ```
 
+`value` is a boolean for `BOOLEAN` flags. For `STRING` flags it's the selected variant (or `null`/the configured default when disabled or archived), e.g. `{"payment_provider": {"value": "klarna", "reason": "ROLLOUT_VARIANT:klarna"}}`. `STRING` flags support the same targeting layers as boolean ones (per-user targets, segment rules, conditions) - each override just returns a specific variant instead of true/false, and a weighted rollout across variants replaces the single on/off percentage.
+
 ## Release Workflow
 - Admin edits are written to `draft` config for an environment.
 - Use `Publish` on project page per environment to move `draft -> published`.
@@ -236,7 +238,7 @@ X-FlagForge-Signature: sha256=<hmac-sha256 of the raw body, keyed with the endpo
 Verify the signature server-side with `hash_hmac('sha256', $rawBody, $secret)` before trusting the payload. Delivery is queued (`DeliverWebhookJob`, 3 attempts with backoff) and logged per endpoint in the admin UI.
 
 ## Notes / Assumptions
-- Only `BOOLEAN` flag type is implemented (MVP).
+- `BOOLEAN` and `STRING` (weighted multivariate) flag types are implemented.
 - Segment conflict resolution is deterministic by `priority` (lowest wins), then by rule id.
 - API validation errors return:
 ```json

@@ -21,10 +21,13 @@ class StoreFlagSegmentRuleRequest extends FormRequest
      */
     public function rules(): array
     {
+        $isString = $this->route('flag')?->isString();
+
         return [
             'environment_id' => ['required', 'integer', 'exists:environments,id'],
             'segment_id' => ['required', 'integer', 'exists:segments,id'],
-            'value' => ['required', 'boolean'],
+            'value' => [$isString ? 'prohibited' : 'required', 'boolean'],
+            'string_value' => [$isString ? 'required' : 'prohibited', 'string', 'max:255'],
             'priority' => ['nullable', 'integer', 'between:0,1000'],
         ];
     }

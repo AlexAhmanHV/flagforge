@@ -32,10 +32,12 @@ class FlagSegmentRuleController extends Controller
             'environment_id' => $request->integer('environment_id'),
             'segment_id' => $request->integer('segment_id'),
             'is_published' => false,
-        ], [
-            'value' => $request->boolean('value'),
-            'priority' => (int) $request->integer('priority', 100),
-        ]);
+        ], array_merge(
+            $flag->isString()
+                ? ['value' => null, 'string_value' => $request->string('string_value')->toString()]
+                : ['value' => $request->boolean('value'), 'string_value' => null],
+            ['priority' => (int) $request->integer('priority', 100)]
+        ));
 
         $cacheVersionService->bump($project->id, $rule->environment_id);
         $auditLogger->log('SEGMENT_RULE_ADDED', 'FlagSegmentRule', (string) $rule->id, null, $rule->toArray(), $request->user());
