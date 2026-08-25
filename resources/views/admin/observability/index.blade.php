@@ -2,23 +2,63 @@
 
 @section('content')
     <h2>Observability</h2>
-    <p class="muted">Operational pulse for evaluation engine and config cache behavior.</p>
-    <table>
-        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
-        <tbody>
-            <tr><td>Evaluate calls</td><td>{{ $metrics['evaluate_calls'] }}</td></tr>
-            <tr><td>Evaluated flags total</td><td>{{ $metrics['evaluate_flags'] }}</td></tr>
-            <tr><td>Cache hits</td><td>{{ $metrics['cache_hits'] }}</td></tr>
-            <tr><td>Cache misses</td><td>{{ $metrics['cache_misses'] }}</td></tr>
-            <tr><td>Cache hit rate</td><td>{{ $metrics['cache_hit_rate'] !== null ? $metrics['cache_hit_rate'].'%' : 'n/a' }}</td></tr>
-            <tr><td>Last eval latency (ms)</td><td>{{ $metrics['last_eval_ms'] ?? 'n/a' }}</td></tr>
-            <tr><td>Eval latency avg (ms)</td><td>{{ $metrics['latency_avg_ms'] ?? 'n/a' }}</td></tr>
-            <tr><td>Eval latency p95 (ms)</td><td>{{ $metrics['latency_p95_ms'] ?? 'n/a' }}</td></tr>
-            <tr><td>Eval sample size</td><td>{{ $metrics['latency_samples'] }}</td></tr>
-            <tr><td>Eval p95 SLO target (ms)</td><td>{{ $metrics['evaluate_p95_slo_ms'] }}</td></tr>
-            <tr><td>Eval SLO status</td><td>{{ $metrics['evaluate_slo_status'] }}</td></tr>
-            <tr><td>Queue backlog</td><td>{{ $queueBacklog ?? 'n/a' }}</td></tr>
-            <tr><td>Failed jobs</td><td>{{ $failedJobs ?? 'n/a' }}</td></tr>
-        </tbody>
-    </table>
+    <p class="muted page-intro">Operational pulse for evaluation engine and config cache behavior.</p>
+
+    <div class="card section-card">
+        <h3>Evaluate performance</h3>
+        <div class="status-grid">
+            <div class="status-tile">
+                <span class="status-tile-label">Evaluate calls</span>
+                <span class="status-tile-value">{{ $metrics['evaluate_calls'] }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">Flags evaluated</span>
+                <span class="status-tile-value">{{ $metrics['evaluate_flags'] }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">Last eval latency</span>
+                <span class="status-tile-value">{{ $metrics['last_eval_ms'] !== null ? $metrics['last_eval_ms'].' ms' : 'n/a' }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">Avg latency ({{ $metrics['latency_samples'] }} samples)</span>
+                <span class="status-tile-value">{{ $metrics['latency_avg_ms'] !== null ? $metrics['latency_avg_ms'].' ms' : 'n/a' }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">p95 latency (SLO {{ $metrics['evaluate_p95_slo_ms'] }} ms)</span>
+                <span class="status-tile-value">{{ $metrics['latency_p95_ms'] !== null ? $metrics['latency_p95_ms'].' ms' : 'n/a' }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">SLO status</span>
+                <span class="badge badge-{{ strtolower($metrics['evaluate_slo_status']) }}">{{ $metrics['evaluate_slo_status'] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card section-card">
+        <h3>Cache efficiency</h3>
+        <div class="status-grid">
+            <div class="status-tile">
+                <span class="status-tile-label">Hit rate</span>
+                <span class="status-tile-value">{{ $metrics['cache_hit_rate'] !== null ? $metrics['cache_hit_rate'].'%' : 'n/a' }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">Hits / misses</span>
+                <span class="status-tile-value">{{ $metrics['cache_hits'] }} / {{ $metrics['cache_misses'] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card section-card">
+        <h3>Queue health</h3>
+        <div class="status-grid">
+            <div class="status-tile">
+                <span class="status-tile-label">Queue backlog</span>
+                <span class="status-tile-value">{{ $queueBacklog ?? 'n/a' }}</span>
+            </div>
+            <div class="status-tile">
+                <span class="status-tile-label">Failed jobs</span>
+                <span class="status-tile-value">{{ $failedJobs ?? 'n/a' }}</span>
+            </div>
+        </div>
+    </div>
 @endsection

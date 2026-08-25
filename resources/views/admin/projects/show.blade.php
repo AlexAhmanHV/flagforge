@@ -168,21 +168,23 @@
         </div>
     </div>
 
-    <h3>Release Lineage (Latest 50)</h3>
-    <table>
-        <thead><tr><th>Time</th><th>Environment</th><th>Event</th><th>Actor</th><th>Metadata</th></tr></thead>
-        <tbody>
-        @forelse($releaseEvents as $event)
-            <tr>
-                <td>{{ $event->created_at }}</td>
-                <td>{{ $event->environment?->key }}</td>
-                <td>{{ $event->event_type }}</td>
-                <td>{{ $event->actor?->email ?? 'system' }}</td>
-                <td><code>{{ json_encode($event->metadata ?? [], JSON_UNESCAPED_SLASHES) }}</code></td>
-            </tr>
-        @empty
-            <tr><td colspan="5">No release events yet</td></tr>
-        @endforelse
-        </tbody>
-    </table>
+    <div class="card section-card">
+        <h3>Release Lineage (Latest 50)</h3>
+        <table>
+            <thead><tr><th>Time</th><th>Environment</th><th>Event</th><th>Actor</th><th>Metadata</th></tr></thead>
+            <tbody>
+            @forelse($releaseEvents as $event)
+                <tr>
+                    <td>{{ $event->created_at?->diffForHumans() }}</td>
+                    <td>{{ $event->environment?->key }}</td>
+                    <td>{{ $event->event_type }}</td>
+                    <td>{{ $event->actor?->email ?? 'system' }}</td>
+                    <td><code>{{ json_encode($event->metadata ?? [], JSON_UNESCAPED_SLASHES) }}</code></td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="muted">No release events yet</td></tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

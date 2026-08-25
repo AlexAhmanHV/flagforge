@@ -412,6 +412,52 @@ button:hover {
     color: var(--muted);
 }
 
+.badge-on {
+    background: var(--ok-bg);
+    border-color: var(--ok-line);
+    color: #166534;
+}
+
+.badge-off {
+    background: var(--panel-alt);
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+.badge-critical {
+    background: #fff7ed;
+    border-color: #fdba74;
+    color: #9a3412;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+}
+
+.back-link::before {
+    content: "\2190";
+}
+
+.page-intro {
+    margin-top: -4px;
+}
+
+.section-card {
+    margin-top: 14px;
+}
+
+.section-card h3 {
+    margin-top: 0;
+}
+
+.section-card table {
+    margin-top: 4px;
+}
+
 .demo-hint {
     font-size: 0.88rem;
     color: var(--brand-ink);
