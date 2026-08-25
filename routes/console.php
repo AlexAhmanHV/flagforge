@@ -263,3 +263,9 @@ Schedule::command('flagforge:cache:warm --stage=published')->everyFiveMinutes()-
 Schedule::command('flagforge:audit:prune')->dailyAt('02:15')->withoutOverlapping();
 Schedule::command('flagforge:audit:verify-chain')->hourly()->withoutOverlapping();
 Schedule::command('flagforge:benchmark:evaluate')->hourly()->withoutOverlapping();
+
+// Render's free tier has no persistent worker process, so queued jobs
+// (webhook delivery, invitation/notification emails) would otherwise sit
+// in the jobs table forever. Drain the queue on every scheduler tick
+// instead, bounded well under the 1-minute tick interval.
+Schedule::command('queue:work --stop-when-empty --max-time=50 --tries=3')->everyMinute()->withoutOverlapping();
