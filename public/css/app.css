@@ -278,16 +278,16 @@ body.app-body {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-sm { height: 30px; padding: 0 var(--space-3); font-size: 13px; }
 
-.btn-primary { background: var(--brand); color: #fff; }
+.app-body .btn-primary, .btn-primary { background: var(--brand); color: #fff; }
 .app-body .btn-primary:hover, .btn-primary:hover { background: var(--brand-hover); color: #fff; }
 
-.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.app-body .btn-secondary, .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
 .app-body .btn-secondary:hover, .btn-secondary:hover { background: var(--surface-2); color: var(--text); }
 
-.btn-ghost { background: transparent; color: var(--text-2); }
+.app-body .btn-ghost, .btn-ghost { background: transparent; color: var(--text-2); }
 .app-body .btn-ghost:hover, .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
 
-.btn-danger { background: transparent; color: var(--danger); border-color: transparent; }
+.app-body .btn-danger, .btn-danger { background: transparent; color: var(--danger); border-color: transparent; }
 .app-body .btn-danger:hover, .btn-danger:hover { background: var(--danger); color: #fff; }
 
 form.inline { display: inline; margin: 0; }
