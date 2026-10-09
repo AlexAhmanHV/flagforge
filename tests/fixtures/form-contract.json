@@ -1,0 +1,490 @@
+{
+    "projects.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects",
+            "fields": [
+                "name"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "projects.show": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/1/policy",
+            "fields": [
+                "require_break_glass",
+                "require_two_person_for_critical",
+                "required_approvals"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/1/publish",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/1/snapshots/1/rollback",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/2/policy",
+            "fields": [
+                "require_break_glass",
+                "require_two_person_for_critical",
+                "required_approvals"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/2/publish",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/2/snapshots/2/rollback",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/3/policy",
+            "fields": [
+                "require_break_glass",
+                "require_two_person_for_critical",
+                "required_approvals"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/3/request-publish",
+            "fields": [
+                "note",
+                "scheduled_for"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/environments/3/snapshots/3/rollback",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/test-evaluate",
+            "fields": [
+                "context[app_version]",
+                "context[country]",
+                "context[device]",
+                "environment",
+                "mode",
+                "user_key"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "flags.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags",
+            "fields": [
+                "description",
+                "is_critical",
+                "key",
+                "type"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "flags.show.boolean": [
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/1",
+            "fields": [
+                "archived",
+                "description",
+                "is_critical"
+            ]
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/1/rules/2",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "enabled",
+                "rollout_percentage"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/1/rules/2/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/1/rules/4",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "enabled",
+                "rollout_percentage"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/1/rules/4/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/1/rules/6",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "enabled",
+                "rollout_percentage"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/1/rules/6/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/1/segment-rules",
+            "fields": [
+                "environment_id",
+                "priority",
+                "segment_id",
+                "value"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/1/targets",
+            "fields": [
+                "environment_id",
+                "user_key",
+                "value"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "flags.show.string": [
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/4",
+            "fields": [
+                "archived",
+                "description",
+                "is_critical"
+            ]
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/4/rules/20",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "default_value",
+                "enabled"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/rules/20/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/4/rules/22",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "default_value",
+                "enabled"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/rules/22/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/flags/4/rules/24",
+            "fields": [
+                "conditions[app_version_max]",
+                "conditions[app_version_min]",
+                "conditions[country]",
+                "conditions[device]",
+                "default_value",
+                "enabled"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/rules/24/regenerate-salt",
+            "fields": []
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/segment-rules",
+            "fields": [
+                "environment_id",
+                "priority",
+                "segment_id",
+                "string_value"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/targets",
+            "fields": [
+                "environment_id",
+                "string_value",
+                "user_key"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/flags/4/variants",
+            "fields": [
+                "environment_id",
+                "value",
+                "weight"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "segments.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/segments",
+            "fields": [
+                "name"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "segments.show": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/segments/1/members",
+            "fields": [
+                "user_key"
+            ]
+        },
+        {
+            "method": "DELETE",
+            "action": "/admin/projects/1/segments/1/members/1",
+            "fields": []
+        },
+        {
+            "method": "DELETE",
+            "action": "/admin/projects/1/segments/1/members/2",
+            "fields": []
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "api-keys.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/api-keys",
+            "fields": [
+                "name"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/api-keys/1/revoke",
+            "fields": [
+                "break_glass"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "webhooks.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/webhooks",
+            "fields": [
+                "url"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "members.index": [
+        {
+            "method": "POST",
+            "action": "/admin/projects/1/members",
+            "fields": [
+                "email",
+                "role"
+            ]
+        },
+        {
+            "method": "DELETE",
+            "action": "/admin/projects/1/members/1",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/members/1",
+            "fields": [
+                "role"
+            ]
+        },
+        {
+            "method": "DELETE",
+            "action": "/admin/projects/1/members/2",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/members/2",
+            "fields": [
+                "role"
+            ]
+        },
+        {
+            "method": "DELETE",
+            "action": "/admin/projects/1/members/3",
+            "fields": []
+        },
+        {
+            "method": "PATCH",
+            "action": "/admin/projects/1/members/3",
+            "fields": [
+                "role"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "environments.diff": [
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "audit.index": [
+        {
+            "method": "GET",
+            "action": "/admin/audit-logs",
+            "fields": [
+                "action",
+                "actor_email",
+                "entity_type",
+                "from",
+                "to"
+            ]
+        },
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "observability.index": [
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        }
+    ],
+    "profile.edit": [
+        {
+            "method": "POST",
+            "action": "/logout",
+            "fields": []
+        },
+        {
+            "method": "PUT",
+            "action": "/password",
+            "fields": [
+                "current_password",
+                "password",
+                "password_confirmation"
+            ]
+        },
+        {
+            "method": "DELETE",
+            "action": "/profile",
+            "fields": [
+                "password"
+            ]
+        },
+        {
+            "method": "PATCH",
+            "action": "/profile",
+            "fields": [
+                "email",
+                "name"
+            ]
+        }
+    ]
+}
