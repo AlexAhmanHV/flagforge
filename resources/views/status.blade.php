@@ -7,24 +7,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
-<body>
-    <div class="shell">
-        <header class="topbar">
-            <div class="brand">
+<body class="app-body">
+    <div class="public-shell">
+        <header class="public-topbar">
+            <div class="public-brand">
                 <h1>FlagForge</h1>
                 <small>System Status</small>
             </div>
-            <div class="topbar-right">
-                <nav class="nav">
-                    <a href="{{ route('home') }}">Home</a>
-                    <a href="{{ route('login') }}">Log In</a>
+            <div class="public-actions">
+                <nav class="public-nav">
+                    <a class="btn btn-ghost btn-sm" href="{{ route('home') }}">Home</a>
+                    <a class="btn btn-secondary btn-sm" href="{{ route('login') }}">Log In</a>
                 </nav>
             </div>
         </header>
 
-        <main class="content">
+        <main class="public-content">
             <section class="card">
                 <img class="status-banner" src="{{ \App\Support\Imagery::STATUS_BANNER }}" alt="" width="1600" height="400" decoding="async">
                 <h2>How FlagForge works, in numbers</h2>

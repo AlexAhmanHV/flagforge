@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
-<body class="login-page">
+<body class="app-body login-page">
     <div class="login-shell">
         @include('auth.partials.hero')
 
@@ -19,7 +19,7 @@
             <p class="muted">Sign up to get started with FlagForge.</p>
 
             @if($errors->any())
-                <div class="error">
+                <div class="flash flash-error" role="alert">
                     <ul>
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -30,19 +30,23 @@
 
             <form class="login-form" method="POST" action="{{ route('register') }}">
                 @csrf
-                <label>Name
-                    <input type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name" placeholder="Your name">
-                </label>
-                <label>Email
-                    <input type="email" name="email" value="{{ old('email') }}" required autocomplete="username" placeholder="you@company.com">
-                </label>
-                <label>Password
-                    <input type="password" name="password" required autocomplete="new-password" placeholder="Your password">
-                </label>
-                <label>Confirm Password
-                    <input type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm your password">
-                </label>
-                <button type="submit" class="login-submit">Sign Up</button>
+                <div class="field">
+                    <label class="field-label" for="name">Name</label>
+                    <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name" placeholder="Your name">
+                </div>
+                <div class="field">
+                    <label class="field-label" for="email">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username" placeholder="you@company.com">
+                </div>
+                <div class="field">
+                    <label class="field-label" for="password">Password</label>
+                    <input id="password" type="password" name="password" required autocomplete="new-password" placeholder="Your password">
+                </div>
+                <div class="field">
+                    <label class="field-label" for="password_confirmation">Confirm Password</label>
+                    <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm your password">
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
             </form>
 
             <p class="login-help"><a href="{{ route('login') }}">Already registered?</a></p>

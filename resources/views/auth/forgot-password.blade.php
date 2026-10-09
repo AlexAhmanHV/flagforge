@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
-<body class="login-page">
+<body class="app-body login-page">
     <div class="login-shell">
         @include('auth.partials.hero')
 
@@ -19,11 +19,11 @@
             <p class="muted">Enter your email and we'll send you a password reset link.</p>
 
             @if (session('status'))
-                <div class="status">{{ session('status') }}</div>
+                <div class="flash flash-success">{{ session('status') }}</div>
             @endif
 
             @if($errors->any())
-                <div class="error">
+                <div class="flash flash-error" role="alert">
                     <ul>
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -34,10 +34,11 @@
 
             <form class="login-form" method="POST" action="{{ route('password.email') }}">
                 @csrf
-                <label>Email
-                    <input type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="you@company.com">
-                </label>
-                <button type="submit" class="login-submit">Email Password Reset Link</button>
+                <div class="field">
+                    <label class="field-label" for="email">Email</label>
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username" placeholder="you@company.com">
+                </div>
+                <button type="submit" class="btn btn-primary">Email Password Reset Link</button>
             </form>
 
             <p class="login-help"><a href="{{ route('login') }}">Back to sign in</a></p>

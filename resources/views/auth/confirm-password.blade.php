@@ -8,9 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ filemtime(public_path('css/admin.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
-<body class="login-page">
+<body class="app-body login-page">
     <div class="login-shell">
         @include('auth.partials.hero')
 
@@ -19,7 +19,7 @@
             <p class="muted">This is a secure area. Please confirm your password before continuing.</p>
 
             @if($errors->any())
-                <div class="error">
+                <div class="flash flash-error" role="alert">
                     <ul>
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -30,10 +30,11 @@
 
             <form class="login-form" method="POST" action="{{ route('password.confirm') }}">
                 @csrf
-                <label>Password
-                    <input type="password" name="password" required autofocus autocomplete="current-password" placeholder="Your password">
-                </label>
-                <button type="submit" class="login-submit">Confirm</button>
+                <div class="field">
+                    <label class="field-label" for="password">Password</label>
+                    <input id="password" type="password" name="password" required autofocus autocomplete="current-password" placeholder="Your password">
+                </div>
+                <button type="submit" class="btn btn-primary">Confirm</button>
             </form>
         </section>
     </div>
