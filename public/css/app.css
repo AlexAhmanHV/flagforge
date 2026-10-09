@@ -428,6 +428,41 @@ form.inline { display: inline; margin: 0; }
 .project-banner, .status-banner { display: block; width: 100%; height: 120px; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-5); }
 .status-banner { height: 160px; }
 
+/* ---- Legacy neutralizers (remove together with admin.css in Task 9) ----- */
+/* admin.css still loads first and its element/class rules leak into the new
+   components. Reset only what leaks, scoped to new-component markup. */
+
+/* .card { padding: 18px } -> header divider inset, double body padding.
+   :has() keeps legacy cards (no .card-body child) padded. */
+.app-body .card:has(> .card-body) { padding: 0; }
+
+/* table { border; radius; overflow: hidden; background }, thead th uppercase */
+.app-body .table { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.app-body .table th { text-transform: none; letter-spacing: normal; }
+
+/* label { inline-flex column; gap; font-size; color } */
+.app-body .checkbox, .app-body .switch { flex-direction: row; font-size: inherit; }
+
+/* input/select/textarea { min-height: 40px }, button { min-height; filter } */
+.app-body input, .app-body select, .app-body textarea { min-height: 0; }
+.app-body .btn, .app-body .flash-close { min-height: 0; }
+.app-body .btn:hover { filter: none; }
+.app-body .btn-primary { background-image: none; }
+
+/* form { flex; align-items: end; gap; margin: 10px 0 } */
+.card-body form:not(.inline):not(.form-stack) { display: block; margin: 0; }
+.card-body form.form-stack { margin: 0; align-items: normal; }
+
+/* .badge-on / .badge-critical set a visible border-color; .badge sets align-self */
+.app-body .badge { align-self: auto; }
+.app-body .badge-on, .app-body .badge-critical { border-color: transparent; }
+
+/* pre { border; radius; background; margin-top } inside .code-block */
+.code-block > pre { border-width: 1px 0 0; border-radius: 0; background: transparent; }
+
+/* li { margin: 6px 0 } */
+.timeline li { margin-top: 0; margin-bottom: 0; }
+
 /* ---- Pages ------------------------------------------------------------- */
 /* Page-specific rules are appended below by later tasks. */
 
