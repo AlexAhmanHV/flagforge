@@ -64,7 +64,7 @@
 
                         <div class="cluster">
                             @forelse($conditions as $name => $value)
-                                <span class="chip">{{ $name }}: {{ $value }}</span>
+                                <span class="chip">{{ \Illuminate\Support\Str::headline($name) }}: {{ is_array($value) ? implode(', ', $value) : $value }}</span>
                             @empty
                                 <span class="subtle">No conditions</span>
                             @endforelse
