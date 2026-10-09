@@ -529,3 +529,17 @@ form.inline { display: inline; margin: 0; }
 .card-table .table th:first-child, .card-table .table td:first-child { padding-left: var(--space-5); }
 .card-table .table th:last-child, .card-table .table td:last-child { padding-right: var(--space-5); }
 .card-table .empty-state { padding: var(--space-4); }
+
+/* Audit log and environment diff */
+.audit-table td { vertical-align: top; }
+.audit-details { min-width: 320px; }
+.audit-body { display: grid; gap: var(--space-3); padding: var(--space-3); border-top: 1px solid var(--border); min-width: 0; }
+.audit-body > div, .audit-diff > div { min-width: 0; }
+.audit-body .section-label { display: block; margin: 0 0 var(--space-1); }
+.audit-body pre { margin: 0; padding: var(--space-2) var(--space-3); max-height: 240px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font: 12.5px/1.55 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.audit-diff { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.diff-summary { margin-bottom: var(--space-4); }
+.card-body-flush > .card-section { padding: var(--space-4) var(--space-5); }
+.audit-filter .field { flex-basis: 130px; }
+.audit-table td:nth-child(4) { overflow-wrap: anywhere; min-width: 120px; }
+.audit-table td:nth-child(3) { white-space: nowrap; }
