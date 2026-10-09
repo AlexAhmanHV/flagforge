@@ -506,3 +506,26 @@ form.inline { display: inline; margin: 0; }
 .overview-envs .checkbox { height: auto; }
 
 .card-body > .muted + form:not(.inline):not(.form-stack) { margin-top: var(--space-4); }
+
+/* Flag page and flags list */
+.page-title-mono .page-title { font-family: var(--font-mono); font-size: 22px; }
+.page-header-badges { margin-top: var(--space-3); }
+.rule-grid { align-items: start; }
+.rule-panel { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); min-width: 0; }
+.rule-panel-head { display: flex; align-items: center; gap: var(--space-2); }
+.rule-stat { display: grid; gap: var(--space-2); }
+.rule-stat-line { display: flex; align-items: baseline; gap: var(--space-2); }
+.rule-stat-line strong { font-size: 20px; }
+.rule-stat .section-label, .rule-salt .section-label { margin: 0; }
+.rule-form { padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.rule-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.rule-salt { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; padding-top: var(--space-4); border-top: 1px solid var(--border); }
+.rule-salt-value { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.rules-snapshot { margin-top: var(--space-4); }
+.card-table { margin: var(--space-4) calc(-1 * var(--space-5)) calc(-1 * var(--space-5)); border-top: 1px solid var(--border); }
+.card-body > .card-table:first-child { margin-top: calc(-1 * var(--space-5)); border-top: 0; }
+.card-body > form + .card-table { margin-top: var(--space-5); }
+.card-body > .muted + form { margin-top: var(--space-4); }
+.card-table .table th:first-child, .card-table .table td:first-child { padding-left: var(--space-5); }
+.card-table .table th:last-child, .card-table .table td:last-child { padding-right: var(--space-5); }
+.card-table .empty-state { padding: var(--space-4); }
