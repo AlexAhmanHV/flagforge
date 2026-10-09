@@ -27,8 +27,9 @@
         </x-card>
     @endunless
 
+    @php($envOrder = ['dev' => 0, 'staging' => 1, 'prod' => 2])
     <div class="grid-3 overview-envs">
-        @foreach($project->environments as $environment)
+        @foreach($project->environments->sortBy(fn ($e) => $envOrder[$e->key] ?? 99)->values() as $environment)
             @php($release = $releases[$environment->id] ?? null)
             @php($envPublishRequests = ($pendingRequests[$environment->id] ?? collect())->whereIn('status', ['PENDING', 'SCHEDULED']))
             @php($envSnapshots = ($snapshots[$environment->id] ?? collect())->take(5))
@@ -172,7 +173,7 @@
                 <div class="field field-narrow">
                     <label class="field-label" for="te-environment">Environment</label>
                     <select id="te-environment" name="environment">
-                        @foreach($project->environments as $environment)
+                        @foreach($project->environments->sortBy(fn ($e) => $envOrder[$e->key] ?? 99)->values() as $environment)
                             <option value="{{ $environment->key }}">{{ $environment->key }}</option>
                         @endforeach
                     </select>
@@ -181,7 +182,7 @@
                     <label class="field-label" for="te-user-key">User key</label>
                     <input id="te-user-key" type="text" name="user_key" required>
                 </div>
-                <div class="field field-narrow">
+                <div class="field">
                     <label class="field-label" for="te-mode">Mode</label>
                     <select id="te-mode" name="mode">
                         <option value="published">published</option>
