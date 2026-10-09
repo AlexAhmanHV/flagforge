@@ -1,53 +1,71 @@
-﻿@extends('layouts.admin')
+@extends('layouts.admin')
 
 @section('content')
-    <h2>API Keys: {{ $project->name }}</h2>
-    <a class="back-link" href="{{ route('admin.projects.show', $project) }}">Back to project</a>
+    <x-page-header title="API Keys" :description="'Keys that let your applications fetch flag configs from '.$project->name.'.'" :breadcrumbs="['Projects' => route('admin.projects.index'), $project->name => route('admin.projects.show', $project), 'API Keys' => null]" />
 
     @if($newApiKey)
-        <div class="status">
-            New API key (shown once): <code>{{ $newApiKey }}</code>
-        </div>
+        <x-card title="New API key (shown once)">
+            <div class="card-section secret-reveal">
+                <code class="mono">{{ $newApiKey }}</code>
+                <button type="button" class="btn btn-secondary btn-sm copy-btn"
+                        onclick="navigator.clipboard.writeText(this.dataset.copy).then(() => { this.textContent = 'Copied'; setTimeout(() => this.textContent = 'Copy', 1500) })"
+                        data-copy="{{ $newApiKey }}">Copy</button>
+            </div>
+        </x-card>
     @endif
 
     @can('manage-project', $project)
-        <div class="card section-card">
-            <h3>New API key</h3>
+        <x-card title="New API key">
             <form method="POST" action="{{ route('admin.api-keys.store', $project) }}">
                 @csrf
-                <label>Name <input type="text" name="name" required></label>
-                <button type="submit">Create API Key</button>
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field-label" for="api-key-name">Name</label>
+                        <input id="api-key-name" type="text" name="name" required @error('name') aria-invalid="true" @enderror>
+                        @error('name') <span class="field-error">{{ $message }}</span> @enderror
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create API Key</button>
+                </div>
             </form>
-        </div>
+        </x-card>
     @endcan
 
-    <div class="card section-card">
-        <h3>All API keys</h3>
-        <table>
-            <thead><tr><th>Name</th><th>Prefix</th><th>Last used</th><th>Status</th><th></th></tr></thead>
-            <tbody>
-            @forelse($apiKeys as $apiKey)
-                <tr>
-                    <td>{{ $apiKey->name }}</td>
-                    <td><code>{{ $apiKey->prefix }}</code></td>
-                    <td>{{ $apiKey->last_used_at?->diffForHumans() ?? 'never' }}</td>
-                    <td><span class="badge {{ $apiKey->revoked_at ? 'badge-off' : 'badge-on' }}">{{ $apiKey->revoked_at ? 'revoked' : 'active' }}</span></td>
-                    <td>
-                        @can('manage-project', $project)
-                            @if(!$apiKey->revoked_at)
-                                <form method="POST" action="{{ route('admin.api-keys.revoke', [$project, $apiKey]) }}">
-                                    @csrf
-                                    <input type="text" name="break_glass" placeholder="Type CONFIRM">
-                                    <button type="submit">Revoke</button>
-                                </form>
-                            @endif
-                        @endcan
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="muted">No API keys yet. Create your first one above.</td></tr>
-            @endforelse
-            </tbody>
-        </table>
-    </div>
+    <x-card title="All API keys" flush>
+        @if($apiKeys->isEmpty())
+            <x-empty-state text="No API keys yet. Create your first one above." />
+        @else
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Name</th><th>Prefix</th><th>Last used</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach($apiKeys as $apiKey)
+                        <tr>
+                            <td>{{ $apiKey->name }}</td>
+                            <td><code class="mono">{{ $apiKey->prefix }}</code></td>
+                            <td>
+                                @if($apiKey->last_used_at)
+                                    <span class="nowrap" title="{{ $apiKey->last_used_at }}">{{ $apiKey->last_used_at->diffForHumans() }}</span>
+                                @else
+                                    <span class="muted">never</span>
+                                @endif
+                            </td>
+                            <td><x-badge :variant="$apiKey->revoked_at ? 'off' : 'on'">{{ $apiKey->revoked_at ? 'revoked' : 'active' }}</x-badge></td>
+                            <td class="cell-actions">
+                                @can('manage-project', $project)
+                                    @if(!$apiKey->revoked_at)
+                                        <form class="inline" method="POST" action="{{ route('admin.api-keys.revoke', [$project, $apiKey]) }}">
+                                            @csrf
+                                            <input type="text" name="break_glass" class="input-compact" placeholder="Type CONFIRM" aria-label="Type CONFIRM to revoke {{ $apiKey->name }}">
+                                            <button type="submit" class="btn btn-danger btn-sm">Revoke</button>
+                                        </form>
+                                    @endif
+                                @endcan
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </x-card>
 @endsection
