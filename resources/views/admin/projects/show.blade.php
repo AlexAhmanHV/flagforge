@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
+    <img class="project-banner" src="{{ \App\Support\Imagery::projectCover($project->id)['banner'] }}" alt="" width="1200" height="300" decoding="async">
     <h2>Project: {{ $project->name }}</h2>
     <div class="project-toolbar">
         <a class="chip-link" href="{{ route('admin.flags.index', $project) }}">Flags</a>

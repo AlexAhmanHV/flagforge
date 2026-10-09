@@ -18,6 +18,7 @@
         <table>
             <thead>
                 <tr>
+                    <th aria-label="Cover"></th>
                     <th>ID</th>
                     <th>Name</th>
                     <th>Created</th>
@@ -26,12 +27,18 @@
             <tbody>
             @forelse($projects as $project)
                 <tr>
+                    <td class="project-cover-cell"><img class="project-thumb" src="{{ \App\Support\Imagery::projectCover($project->id)['thumb'] }}" alt="" width="80" height="50" loading="lazy" decoding="async"></td>
                     <td>{{ $project->id }}</td>
                     <td><a href="{{ route('admin.projects.show', $project) }}">{{ $project->name }}</a></td>
                     <td>{{ $project->created_at?->diffForHumans() }}</td>
                 </tr>
             @empty
-                <tr><td colspan="3" class="muted">No projects yet. Create your first one above.</td></tr>
+                <tr>
+                    <td colspan="4" class="muted empty-state">
+                        <img src="{{ \App\Support\Imagery::EMPTY_PROJECTS }}" alt="" width="240" height="160" loading="lazy" decoding="async">
+                        <p>No projects yet. Create your first one above.</p>
+                    </td>
+                </tr>
             @endforelse
             </tbody>
         </table>

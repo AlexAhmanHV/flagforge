@@ -26,6 +26,7 @@
 
         <main class="content">
             <section class="card">
+                <img class="status-banner" src="{{ \App\Support\Imagery::STATUS_BANNER }}" alt="" width="1600" height="400" decoding="async">
                 <h2>How FlagForge works, in numbers</h2>
                 <p>Live evaluation performance, cache efficiency, and audit-log integrity — the same signals the team watches internally, made public.</p>
 

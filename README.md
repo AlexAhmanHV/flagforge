@@ -244,3 +244,7 @@ Verify the signature server-side with `hash_hmac('sha256', $rawBody, $secret)` b
 ```json
 { "error": { "code": "VALIDATION_ERROR", "message": "...", "details": [] } }
 ```
+
+## Images and license
+
+The code is MIT-licensed (see [LICENSE](LICENSE)). The photos on the auth pages, project list/page, status page and empty states are from Unsplash under the [Unsplash License](https://unsplash.com/license) and are not covered by the MIT license; credits are in [docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md). Every photo is stored as WebP at the size it's shown (22 files, under 1 MB in total) and picked through `App\Support\Imagery`: each project keeps a cover from a pool of eight, and the auth hero rotates daily.

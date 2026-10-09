@@ -19,4 +19,6 @@
             <span class="hero-preview-pct">rollout 40%</span>
         </div>
     </div>
+
+    <img class="login-hero-photo" src="{{ \App\Support\Imagery::authHero() }}" alt="" width="900" height="1350" decoding="async">
 </section>
