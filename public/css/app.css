@@ -484,3 +484,23 @@ form.inline { display: inline; margin: 0; }
 .webhook-url { display: inline-block; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .delivery-sample { margin: var(--space-3) 0; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); font: 12.5px/1.55 var(--font-mono); overflow: auto; white-space: pre; }
 .stat-value .badge { vertical-align: middle; }
+
+/* Project overview */
+.onboarding-steps { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.onboarding-steps li { display: flex; align-items: center; gap: var(--space-3); }
+.onboarding-steps li > span:not(.badge) { flex: 1; }
+.grid-3.overview-envs { margin-bottom: var(--space-4); align-items: start; }
+.release-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; border: 0; }
+.card-section p { margin: 0; }
+.card-body form:not(.inline).stack { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; align-items: stretch; }
+.item-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.item-list > li { padding: 0; border: 0; background: none; margin: 0; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.item-actions { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.card-body form:not(.inline).row-form { display: flex; gap: var(--space-2); align-items: center; margin: 0; }
+.row-form .input-compact { flex: 1; min-width: 0; }
+.snapshot-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.te-results { margin-top: var(--space-4); }
+.timeline-meta { margin-top: 2px; font-size: 12px; overflow-wrap: anywhere; }
+.diff-link { margin-left: calc(-1 * var(--space-3)); }
+.overview-envs .checkbox { height: auto; }
