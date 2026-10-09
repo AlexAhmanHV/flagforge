@@ -48,6 +48,16 @@
             <button type="button" class="btn btn-secondary btn-sm" aria-controls="sidebar" aria-expanded="false"
                     onclick="var a=document.getElementById('app');var o=a.classList.toggle('nav-open');this.setAttribute('aria-expanded',o)">Menu</button>
         </div>
+        <script>
+            document.addEventListener('keydown', function (e) {
+                var a = document.getElementById('app');
+                if (e.key !== 'Escape' || !a.classList.contains('nav-open')) return;
+                a.classList.remove('nav-open');
+                var b = a.querySelector('[aria-controls="sidebar"]');
+                b.setAttribute('aria-expanded', 'false');
+                b.focus();
+            });
+        </script>
 
         <aside class="sidebar" id="sidebar">
             <a class="sidebar-brand" href="{{ route('admin.projects.index') }}"><span class="sidebar-brand-mark" aria-hidden="true"></span>FlagForge</a>
